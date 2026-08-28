@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Targ🦁t — ежедневный трекер</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="crt-overlay"></div>
+
+<!-- ================= LOGIN ================= -->
+<section id="loginScreen" class="screen active">
+  <div class="login-card">
+    <div class="brand"><span class="lion">🦁</span><span class="glitch-text">Targ<span style="opacity:0">🦁</span>t</span></div>
+    <p class="login-tagline">вход в систему контроля</p>
+
+    <form id="loginForm" autocomplete="off">
+      <div class="field">
+        <label for="loginName">Логин</label>
+        <input type="text" id="loginName" placeholder="оператор" required>
+      </div>
+      <div class="field">
+        <label for="loginPassword">Пароль</label>
+        <div class="pw-row">
+          <input type="password" id="loginPassword" placeholder="••••••••" required minlength="2">
+          <button type="button" id="togglePw" aria-label="показать пароль">👁</button>
+        </div>
+      </div>
+
+      <div class="key-note">
+        Пароль — это <b>ключ шифрования F👁️toona</b>, а не просто доступ.
+        Он не хранится и не сверяется: он напрямую расшифровывает ваши
+        фото-доказательства. Введите его неверно — и старые снимки
+        превратятся в шум. Записывайте его в надёжном месте.
+      </div>
+
+      <button type="submit" class="btn-primary">Войти ▸</button>
+    </form>
+
+    <div class="login-mode-toggle">
+      первый запуск? просто введите желаемый логин и пароль — профиль создастся автоматически
+    </div>
+  </div>
+</section>
+
+<!-- ================= APP SHELL ================= -->
+<section id="appScreen" class="screen">
+  <header class="topbar">
+    <div class="brand"><span class="lion">🦁</span><span>Targ<span style="opacity:0">🦁</span>t</span></div>
+    <div class="topbar-right">
+      <span id="loginBadge" class="brand-sub"></span>
+      <button id="logoutBtn" class="icon-btn" title="Выйти" aria-label="Выйти">⏻</button>
+    </div>
+  </header>
+
+  <div class="date-strip">
+    <span id="todayLabel">—</span>
+    <b id="dayCounter"></b>
+  </div>
+
+  <!-- ---- DASHBOARD VIEW ---- -->
+  <main class="content" id="dashboardView">
+    <h2 class="section-title">Три обязательные вещи</h2>
+    <div id="categoriesRoot"></div>
+
+    <h2 class="section-title">Таргет воздержания</h2>
+    <div class="abst-card" id="abstinenceRoot"></div>
+  </main>
+
+  <!-- ---- HISTORY VIEW ---- -->
+  <main class="content hidden" id="historyView">
+    <h2 class="section-title">Архив дней</h2>
+    <div class="history-list" id="historyList"></div>
+  </main>
+
+  <nav class="bottom-nav">
+    <button id="navDashboard" class="active" data-view="dashboardView">
+      <span class="nav-icon">🎯</span>ДАШБОРД
+    </button>
+    <button id="navHistory" data-view="historyView">
+      <span class="nav-icon">🗂</span>ИСТОРИЯ
+    </button>
+  </nav>
+</section>
+
+<!-- ---- day detail modal (history) ---- -->
+<div id="dayModal" class="modal-backdrop hidden">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <h2 id="dayModalTitle">—</h2>
+      <button class="modal-close" id="dayModalClose">✕</button>
+    </div>
+    <div class="decrypt-note">
+      Фото расшифровываются на лету текущим паролем сессии. Если это
+      не тот пароль, которым они были сохранены — увидите шум вместо кадра.
+    </div>
+    <div id="dayModalBody"></div>
+  </div>
+</div>
+
+<!-- ---- generic photo capture input (reused for all categories) ---- -->
+<input type="file" id="hiddenFileInput" accept="image/*" capture="environment" class="hidden">
+
+<div id="toast"></div>
+
+<script src="js/utils.js"></script>
+<script src="js/ftoona.js"></script>
+<script src="js/db.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
